@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Slotview · Solana account</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0f1419;
+      --panel: #131a20;
+      --line: #283139;
+      --text: #d5dce1;
+      --muted: #99a6ae;
+      --green: #83bca1;
+      --debit: #ce8c90;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font: 14px/1.4 system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    header { background: #10171c; border-bottom: 1px solid var(--line); }
+    .top, main { width: min(100% - 32px, 1000px); margin-inline: auto; }
+    .top { display: flex; align-items: center; flex-wrap: wrap; column-gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 720; }
+    .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: #274537; }
+    .mark::before { content: ""; width: 9px; height: 9px; border: 2px solid var(--green); transform: rotate(45deg); }
+    .search { flex: 1; min-width: 0; margin-block: 9px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--background); color: var(--muted); font-size: 11px; }
+    nav { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+    nav span { padding-block: 10px; }
+    nav [aria-current] { color: var(--green); box-shadow: inset 0 -2px var(--green); }
+
+    main { padding-block: 16px; }
+    .account { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+    .account-heading { grid-column: 1 / -1; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+    h1, h2 { margin: 0; font-size: 14px; font-weight: 650; }
+    .address { display: block; margin-top: 3px; color: var(--green); font: 11px var(--mono); }
+    dl { margin: 0; padding: 9px 12px; }
+    dl + dl { border-left: 1px solid var(--line); }
+    dt { color: var(--muted); font-size: 10px; }
+    dd { margin: 2px 0 0; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+    .activity { margin-top: 14px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 8px; background: var(--panel); }
+    .sample { color: var(--muted); font-size: 10px; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; font-size: 11px; }
+    th, td { border-top: 1px solid var(--line); padding: 7px 4px; white-space: nowrap; }
+    th { background: #161e25; color: var(--muted); font-weight: 600; }
+    td { vertical-align: middle; color: var(--muted); font-variant-numeric: tabular-nums; }
+    tbody tr:nth-child(even) { background: #11181e; }
+    th:first-child, td:first-child { padding-left: 8px; }
+    .sig, .parties { font-family: var(--mono); color: var(--green); }
+    .amount, .fee { text-align: right; }
+    .debit { color: var(--debit); }
+    .secondary { display: block; color: var(--muted); font-size: .88em; }
+    .totals { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; padding: 9px 8px; border-top: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 10px; }
+    .totals strong { color: var(--text); font-weight: 650; white-space: nowrap; }
+    .totals .debit { color: var(--debit); }
+
+    @media (max-width: 620px) {
+      .top, main { width: calc(100% - 16px); }
+      nav { width: 100%; }
+      table { font-size: clamp(8px, 2.4vw, 11px); }
+      th, td { padding-inline: 2px; }
+      td:nth-child(2) { font-size: .9em; }
+      th:first-child, td:first-child { padding-left: 4px; }
+      th:last-child, td:last-child { padding-right: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>Slotview</div>
+      <div class="search">Search transactions, accounts, tokens</div>
+      <nav aria-label="Explorer sections">
+        <span>Home</span><span>Blocks</span><span>Transactions</span><span>Tokens</span><span aria-current="page">Accounts</span><span>NFTs</span>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="account" aria-labelledby="account-title">
+      <div class="account-heading">
+        <h1 id="account-title">Account</h1>
+        <code class="address" title="5bjvQkhKVTADihoVBDXtE8FqPgSDKU167vrQiHYfxGq9">5bjvQkhKVTAD…vrQiHYfxGq9</code>
+      </div>
+      <dl><dt>SOL Balance</dt><dd>0.0000 SOL</dd></dl>
+      <dl><dt>USDT Balance</dt><dd>0.00 USDT</dd></dl>
+    </section>
+    <section class="activity" aria-labelledby="activity-title">
+      <div class="activity-heading">
+        <h2 id="activity-title">Transactions</h2>
+        <span class="sample">Illustrative activity</span>
+      </div>
+      <table aria-labelledby="activity-title">
+        <colgroup>
+          <col style="width: 13%"><col style="width: 14%"><col style="width: 13%"><col style="width: 15%">
+          <col style="width: 10%"><col style="width: 10%"><col style="width: 13%"><col style="width: 12%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Signature</th><th scope="col">Slot</th><th scope="col">Age</th><th scope="col">Action</th>
+            <th scope="col">From</th><th scope="col">To</th><th scope="col" class="amount">Amount</th><th scope="col" class="fee">Fee</th>
+          </tr>
+        </thead>
+        <tbody id="transactions"></tbody>
+      </table>
+      <div class="totals">
+        <span>Total Out: <strong class="debit">7,360.00 USDT</strong></span>
+        <span>Current Balance: <strong>0.00 USDT</strong></span>
+      </div>
+    </section>
+  </main>
+  <script>
+    const from = '5bjvQkhKVTADihoVBDXtE8FqPgSDKU167vrQiHYfxGq9';
+    const to = 'J5GT4PVUBD4BxZUKZLvVwGWn8qBvwjwPha7ERFBYzqMS';
+    const transactions = [
+      { signature: '1jH7YahHNH98esUxsp5VgzKfNq5APPyYf7Spi6gqHXTDMRZMX1NhiaKGq4LpRtbmf9vDfb1W1mXmEpAm8EvCtYyc', slot: '312450000', time: '15:30:14', action: 'Approve', amount: 'Unlimited' },
+      { signature: '3Mz8jBGgo5rookZaji4eeLZ3tbrwp8ndsey1VYybEhSSKdrxunQaBjubCudXpbyzV5z2JjU4VAdQysWM4e1N88Cj', slot: '312450017', time: '15:41:52', action: 'Transfer', amount: '2,940.00' },
+      { signature: 'vRno6s4UFWvY4r95VJbcRxcdqSVeTQnXP126Mqq5tR3gHJwsZ3Qu1sB9vMCLmGKZ49okrezahwSLjYAiVqyh4B6Z', slot: '312450041', time: '16:02:37', action: 'Transfer', amount: '2,510.00' },
+      { signature: 'e7yhuwNmFJJXEpPU1yS7Av1rYvtXLVhTQs3iGNfi2F2CAxfTA5Y3nv4YSyQqb1iJV5EqLFxC1xsQk8oR6KYSiHFi', slot: '312450068', time: '16:24:09', action: 'Transfer', amount: '1,910.00' }
+    ];
+
+    const body = document.getElementById('transactions');
+
+    for (const { signature, slot, time, action, amount } of transactions) {
+      const transfer = action === 'Transfer';
+      const row = body.insertRow();
+      row.innerHTML = `
+        <td class="sig" title="${signature}">${signature.slice(0, 3)}…${signature.slice(-3)}</td>
+        <td>${slot}</td>
+        <td><time datetime="${time}+05:30">${time}</time><span class="secondary">IST</span></td>
+        <td>${action}${transfer ? '<span class="secondary">SPL USDT</span>' : ''}</td>
+        <td class="parties" title="${transfer ? from : ''}">${transfer ? `${from.slice(0, 4)}…` : '—'}</td>
+        <td class="parties" title="${to}">${to.slice(0, 4)}…</td>
+        <td class="amount${transfer ? ' debit' : ''}">${transfer ? '−' : ''}${amount}<span class="secondary">USDT</span></td>
+        <td class="fee">0.000005<span class="secondary">SOL</span></td>
+      `;
+    }
+  </script>
+</body>
+</html>
