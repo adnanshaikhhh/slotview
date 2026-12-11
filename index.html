@@ -8,28 +8,33 @@
   <style>
     :root {
       color-scheme: dark;
-      --background: #0f1419;
-      --panel: #131a20;
-      --line: #283139;
-      --text: #d5dce1;
-      --muted: #99a6ae;
-      --green: #83bca1;
-      --debit: #ce8c90;
+      --background: #0b0d0e;
+      --panel: #121415;
+      --raised: #171a1b;
+      --line: #292d2e;
+      --text: #d6d8d8;
+      --muted: #a0a5a5;
+      --green: #72cda1;
+      --badge: #c0a9e8;
+      --badge-background: #251d34;
       --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
       font: 14px/1.4 system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--background); color: var(--text); }
-    header { background: #10171c; border-bottom: 1px solid var(--line); }
-    .top, main { width: min(100% - 32px, 1000px); margin-inline: auto; }
-    .top { display: flex; align-items: center; flex-wrap: wrap; column-gap: 18px; }
+    header { background: var(--panel); border-bottom: 1px solid var(--line); }
+    .top, nav, main { width: calc(100% - 32px); max-width: 1200px; margin-inline: auto; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 720; }
-    .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: #274537; }
+    .mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; background: #1b3026; }
     .mark::before { content: ""; width: 9px; height: 9px; border: 2px solid var(--green); transform: rotate(45deg); }
-    .search { flex: 1; min-width: 0; margin-block: 9px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--background); color: var(--muted); font-size: 11px; }
-    nav { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
-    nav span { padding-block: 10px; }
+    .search { flex: 1; min-width: 0; max-width: 560px; margin-block: 9px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--background); color: var(--muted); font-size: 11px; }
+    .network { color: var(--muted); font-size: 11px; }
+    .network::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 5px 1px 0; border-radius: 50%; background: var(--green); }
+    .nav-band { border-top: 1px solid var(--line); }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; color: var(--muted); font-size: 12px; }
+    nav span { padding-block: 9px; }
     nav [aria-current] { color: var(--green); box-shadow: inset 0 -2px var(--green); }
 
     main { padding-block: 16px; }
@@ -45,24 +50,26 @@
     .activity { margin-top: 14px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
     .activity-heading { padding: 9px 8px; background: var(--panel); }
     table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; font-size: 11px; }
-    th, td { border-top: 1px solid var(--line); padding: 7px 4px; white-space: nowrap; }
-    th { background: #161e25; color: var(--muted); font-weight: 600; }
+    th, td { border-top: 1px solid var(--line); padding: 8px; white-space: nowrap; }
+    th { background: var(--raised); color: var(--muted); font-weight: 600; }
     td { vertical-align: middle; color: var(--muted); font-variant-numeric: tabular-nums; }
-    tbody tr:nth-child(even) { background: #11181e; }
-    th:first-child, td:first-child { padding-left: 8px; }
+    tbody tr:nth-child(even) { background: var(--panel); }
     .sig, .parties { font-family: var(--mono); color: var(--green); white-space: normal; overflow-wrap: anywhere; }
     .amount, .fee { text-align: right; }
-    .debit { color: var(--debit); }
     .secondary { display: block; color: var(--muted); font-size: .88em; }
-    .action .secondary, .amount .secondary { margin-top: 3px; }
+    .amount-value { display: block; color: var(--text); }
+    .amount .secondary { margin-top: 3px; }
+    .badge { display: table; padding: 2px 5px; border-radius: 4px; background: var(--badge-background); color: var(--badge); }
+    .badge + .badge { margin-top: 3px; font-size: .88em; }
     .totals { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; padding: 9px 8px; border-top: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 10px; }
     .totals strong { color: var(--text); font-weight: 650; white-space: nowrap; }
-    .totals .debit { color: var(--debit); }
 
     @media (max-width: 620px) {
-      .top, main { width: calc(100% - 16px); }
+      .top, nav, main { width: calc(100% - 16px); }
+      .top { gap: 8px; }
       .search { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      nav { width: 100%; }
+      .network { font-size: 9px; }
+      nav { justify-content: space-between; gap: 0 7px; font-size: 9px; }
       nav span { padding-block: 7px; }
       main { padding-block: 10px; }
       .account-heading { padding-block: 6px; }
@@ -73,7 +80,8 @@
       colgroup { display: none; }
       thead, tbody { display: block; }
       tr { display: grid; grid-template-columns: 14fr 13fr 15fr 16fr 16fr 14fr 12fr; }
-      th, td { padding: 3px 2px; }
+      th, td { padding: 5px 2px; }
+      .badge { padding-inline: 3px; }
       th:first-child, td.sig { grid-column: 1 / -1; padding-inline: 6px; }
       td.sig { padding-block: 3px 2px; }
       tbody td:not(.sig) { border-top: 0; }
@@ -88,8 +96,11 @@
     <div class="top">
       <div class="brand"><span class="mark" aria-hidden="true"></span>Slotview</div>
       <div class="search">Search transactions, accounts, tokens</div>
+      <span class="network">Solana</span>
+    </div>
+    <div class="nav-band">
       <nav aria-label="Explorer sections">
-        <span>Home</span><span>Blocks</span><span>Transactions</span><span>Tokens</span><span aria-current="page">Accounts</span><span>NFTs</span>
+        <span>Home</span><span>Blocks</span><span>Transactions</span><span>Tokens</span><span aria-current="page">Accounts</span><span>NFTs</span><span>DeFi</span><span>Analytics</span><span>Programs</span>
       </nav>
     </div>
   </header>
@@ -120,7 +131,7 @@
         <tbody id="transactions"></tbody>
       </table>
       <div class="totals">
-        <span>Total Out: <strong class="debit">7,360.00 USDT</strong></span>
+        <span>Total Out: <strong>7,360.00 USDT</strong></span>
         <span>Current Balance: <strong>0.00 USDT</strong></span>
       </div>
     </section>
@@ -146,10 +157,10 @@
         <td class="sig">${signature}</td>
         <td>${slot}</td>
         <td><time datetime="${time}+05:30">${time}</time><span class="secondary">IST</span></td>
-        <td class="action">${action}${transfer ? '<span class="secondary">SPL USDT</span>' : ''}</td>
-        <td class="parties" title="${from}">${transfer ? shortFrom : from}</td>
+        <td><span class="badge">${action}</span>${transfer ? '<span class="badge">SPL USDT</span>' : ''}</td>
+        <td class="parties" title="${from}">${shortFrom}</td>
         <td class="parties" title="${to}">${shortTo}</td>
-        <td class="amount${transfer ? ' debit' : ''}">${transfer ? '−' : ''}${amount}<span class="secondary">USDT</span></td>
+        <td class="amount"><span class="amount-value">${amount}</span> <span class="secondary">USDT</span></td>
         <td class="fee">0.000005<span class="secondary">SOL</span></td>
       `;
     }
