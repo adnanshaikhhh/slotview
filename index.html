@@ -43,30 +43,43 @@
     dd { margin: 2px 0 0; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
     .activity { margin-top: 14px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-    .activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 8px; background: var(--panel); }
-    .sample { color: var(--muted); font-size: 10px; }
+    .activity-heading { padding: 9px 8px; background: var(--panel); }
     table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; font-size: 11px; }
     th, td { border-top: 1px solid var(--line); padding: 7px 4px; white-space: nowrap; }
     th { background: #161e25; color: var(--muted); font-weight: 600; }
     td { vertical-align: middle; color: var(--muted); font-variant-numeric: tabular-nums; }
     tbody tr:nth-child(even) { background: #11181e; }
     th:first-child, td:first-child { padding-left: 8px; }
-    .sig, .parties { font-family: var(--mono); color: var(--green); }
+    .sig, .parties { font-family: var(--mono); color: var(--green); white-space: normal; overflow-wrap: anywhere; }
     .amount, .fee { text-align: right; }
     .debit { color: var(--debit); }
     .secondary { display: block; color: var(--muted); font-size: .88em; }
+    .action .secondary, .amount .secondary { margin-top: 3px; }
     .totals { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; padding: 9px 8px; border-top: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 10px; }
     .totals strong { color: var(--text); font-weight: 650; white-space: nowrap; }
     .totals .debit { color: var(--debit); }
 
     @media (max-width: 620px) {
       .top, main { width: calc(100% - 16px); }
+      .search { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       nav { width: 100%; }
-      table { font-size: clamp(8px, 2.4vw, 11px); }
-      th, td { padding-inline: 2px; }
-      td:nth-child(2) { font-size: .9em; }
-      th:first-child, td:first-child { padding-left: 4px; }
-      th:last-child, td:last-child { padding-right: 4px; }
+      nav span { padding-block: 7px; }
+      main { padding-block: 10px; }
+      .account-heading { padding-block: 6px; }
+      dl { padding-block: 5px; }
+      .activity { margin-top: 8px; }
+      .activity-heading { padding-block: 4px; }
+      table { display: block; font-size: clamp(8px, 2vw, 10px); line-height: 1.12; }
+      colgroup { display: none; }
+      thead, tbody { display: block; }
+      tr { display: grid; grid-template-columns: 14fr 13fr 15fr 16fr 16fr 14fr 12fr; }
+      th, td { padding: 3px 2px; }
+      th:first-child, td.sig { grid-column: 1 / -1; padding-inline: 6px; }
+      td.sig { padding-block: 3px 2px; }
+      tbody td:not(.sig) { border-top: 0; }
+      th:nth-child(2), td:nth-child(2) { padding-left: 6px; }
+      th:last-child, td:last-child { padding-right: 5px; }
+      .totals { padding-block: 6px; }
     }
   </style>
 </head>
@@ -92,12 +105,11 @@
     <section class="activity" aria-labelledby="activity-title">
       <div class="activity-heading">
         <h2 id="activity-title">Transactions</h2>
-        <span class="sample">Illustrative activity</span>
       </div>
       <table aria-labelledby="activity-title">
         <colgroup>
-          <col style="width: 13%"><col style="width: 14%"><col style="width: 13%"><col style="width: 15%">
-          <col style="width: 10%"><col style="width: 10%"><col style="width: 13%"><col style="width: 12%">
+          <col style="width: 22%"><col style="width: 10%"><col style="width: 9%"><col style="width: 10%">
+          <col style="width: 14%"><col style="width: 14%"><col style="width: 12%"><col style="width: 9%">
         </colgroup>
         <thead>
           <tr>
@@ -118,23 +130,25 @@
     const to = 'J5GT4PVUBD4BxZUKZLvVwGWn8qBvwjwPha7ERFBYzqMS';
     const transactions = [
       { signature: '1jH7YahHNH98esUxsp5VgzKfNq5APPyYf7Spi6gqHXTDMRZMX1NhiaKGq4LpRtbmf9vDfb1W1mXmEpAm8EvCtYyc', slot: '312450000', time: '15:30:14', action: 'Approve', amount: 'Unlimited' },
-      { signature: '3Mz8jBGgo5rookZaji4eeLZ3tbrwp8ndsey1VYybEhSSKdrxunQaBjubCudXpbyzV5z2JjU4VAdQysWM4e1N88Cj', slot: '312450017', time: '15:41:52', action: 'Transfer', amount: '2,940.00' },
-      { signature: 'vRno6s4UFWvY4r95VJbcRxcdqSVeTQnXP126Mqq5tR3gHJwsZ3Qu1sB9vMCLmGKZ49okrezahwSLjYAiVqyh4B6Z', slot: '312450041', time: '16:02:37', action: 'Transfer', amount: '2,510.00' },
-      { signature: 'e7yhuwNmFJJXEpPU1yS7Av1rYvtXLVhTQs3iGNfi2F2CAxfTA5Y3nv4YSyQqb1iJV5EqLFxC1xsQk8oR6KYSiHFi', slot: '312450068', time: '16:24:09', action: 'Transfer', amount: '1,910.00' }
+      { signature: '3Mz8jBGgo5rookZaji4eeLZ3tbrwp8ndsey1VYybEhSSKdrxunQaBjubCudXpbyzV5z2JjU4VAdQysWM4e1N88Cj', slot: '312451745', time: '15:41:52', action: 'Transfer', amount: '2,940.00' },
+      { signature: 'vRno6s4UFWvY4r95VJbcRxcdqSVeTQnXP126Mqq5tR3gHJwsZ3Qu1sB9vMCLmGKZ49okrezahwSLjYAiVqyh4B6Z', slot: '312454858', time: '16:02:37', action: 'Transfer', amount: '2,510.00' },
+      { signature: 'e7yhuwNmFJJXEpPU1yS7Av1rYvtXLVhTQs3iGNfi2F2CAxfTA5Y3nv4YSyQqb1iJV5EqLFxC1xsQk8oR6KYSiHFi', slot: '312458088', time: '16:24:09', action: 'Transfer', amount: '1,910.00' }
     ];
 
     const body = document.getElementById('transactions');
+    const shortFrom = `${from.slice(0, 8)}…${from.slice(-8)}`;
+    const shortTo = `${to.slice(0, 8)}…${to.slice(-8)}`;
 
     for (const { signature, slot, time, action, amount } of transactions) {
       const transfer = action === 'Transfer';
       const row = body.insertRow();
       row.innerHTML = `
-        <td class="sig" title="${signature}">${signature.slice(0, 3)}…${signature.slice(-3)}</td>
+        <td class="sig">${signature}</td>
         <td>${slot}</td>
         <td><time datetime="${time}+05:30">${time}</time><span class="secondary">IST</span></td>
-        <td>${action}${transfer ? '<span class="secondary">SPL USDT</span>' : ''}</td>
-        <td class="parties" title="${transfer ? from : ''}">${transfer ? `${from.slice(0, 4)}…` : '—'}</td>
-        <td class="parties" title="${to}">${to.slice(0, 4)}…</td>
+        <td class="action">${action}${transfer ? '<span class="secondary">SPL USDT</span>' : ''}</td>
+        <td class="parties" title="${from}">${transfer ? shortFrom : from}</td>
+        <td class="parties" title="${to}">${shortTo}</td>
         <td class="amount${transfer ? ' debit' : ''}">${transfer ? '−' : ''}${amount}<span class="secondary">USDT</span></td>
         <td class="fee">0.000005<span class="secondary">SOL</span></td>
       `;
